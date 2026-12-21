@@ -34,7 +34,11 @@ android {
 
     buildTypes {
         // Phones only: WebRTC's x86 libraries would double the download for emulators nobody ships to.
-        debug { ndk { abiFilters += listOf("arm64-v8a") } }
+        debug {
+            // Lets a debug build sit next to the signed release on the same phone.
+            applicationIdSuffix = ".dev"
+            ndk { abiFilters += listOf("arm64-v8a") }
+        }
         release {
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             if (keystorePath != null) signingConfig = signingConfigs.getByName("release")

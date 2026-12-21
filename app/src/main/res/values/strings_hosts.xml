@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Back</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_done">Done</string>
+    <string name="common_close">Close</string>
+    <string name="common_automatic">Automatic</string>
+
+    <string name="hosts_title">Computers</string>
+    <string name="hosts_add">Add computer</string>
+    <string name="settings_title">Settings</string>
+
+    <string name="welcome_title">Control your computer remotely</string>
+    <string name="welcome_subtitle">See the screen and use the computer\'s mouse and keyboard from this device.</string>
+    <string name="welcome_step1_title">Open Xremote on the computer</string>
+    <string name="welcome_step1_body">Allow Screen Recording and Accessibility when asked.</string>
+    <string name="welcome_step2_title">Scan the QR code</string>
+    <string name="welcome_step2_body">The code appears in the Xremote app on the computer.</string>
+    <string name="welcome_step3_title">Tap Connect</string>
+    <string name="welcome_step3_body">Next time it takes a single tap.</string>
+    <string name="welcome_scan">Scan QR code</string>
+    <string name="welcome_type">Type the address</string>
+
+    <string name="host_connect">Connect</string>
+    <string name="host_retry">Try again</string>
+    <string name="host_wake">Wake</string>
+    <string name="host_rename">Rename</string>
+    <string name="host_remove">Remove</string>
+    <string name="host_options">Computer options</string>
+    <string name="host_mode_tailscale" translatable="false">Tailscale</string>
+    <string name="host_mode_lan">Local network</string>
+    <string name="host_last_used">Used %1$s</string>
+    <string name="time_just_now">just now</string>
+    <string name="presence_checking">Checking…</string>
+    <string name="presence_ready">Ready</string>
+    <string name="presence_missing">Not found</string>
+    <string name="rename_label">Computer name</string>
+    <string name="remove_title">Remove this computer?</string>
+    <string name="remove_message">%1$s will disappear from the list. To use it again, add it from the start.</string>
+
+    <string name="wake_title">Wake computer</string>
+    <string name="wake_sending">Sending wake-up signal…</string>
+    <string name="wake_no_helper">This needs another computer running Xremote, on the same network as this one and connected through Tailscale.</string>
+    <string name="wake_sent">Signal sent. The computer may need about a minute to be ready.</string>
+    <string name="wake_failed">Couldn’t send the wake signal.</string>
+
+    <string name="tailscale_title" translatable="false">Tailscale</string>
+    <string name="tailscale_install">Install Tailscale</string>
+    <string name="tailscale_toggle">Turn Tailscale on or off</string>
+    <string name="tailscale_open">Open Tailscale</string>
+    <string name="tailscale_state_on">Tailscale is on</string>
+    <string name="tailscale_state_off">Tailscale is off</string>
+    <string name="tailscale_state_missing">Tailscale is not installed</string>
+    <string name="tailscale_help_hint">Android only lets the Tailscale app do this. Flip the switch there, then come back.</string>
+    <string name="tailscale_detail_on">You can connect from anywhere.</string>
+    <string name="tailscale_detail_off">Turn it on to connect from other networks.</string>
+    <string name="tailscale_detail_missing">Needed to connect from other networks. Free for personal use.</string>
+    <string name="tailscale_tile_title">Quicker next time</string>
+    <string name="tailscale_tile_body">Add the Tailscale tile to Quick Settings: swipe down twice, tap the pencil icon and drag Tailscale into the panel.</string>
+
+    <string name="add_title">Add computer</string>
+    <string name="add_scan_title">Scan the code on your computer</string>
+    <string name="add_scan_body">Open Xremote on the computer to show the QR code.</string>
+    <string name="add_or_type">Or type the address</string>
+    <string name="add_address_hint" translatable="false">computer.tailnet.ts.net</string>
+    <string name="add_paste">Paste</string>
+    <string name="add_clear">Clear</string>
+    <string name="add_code_label">Access code (local network)</string>
+    <string name="add_code_hint">6 characters, shown on the computer. Leave empty to be asked when connecting.</string>
+    <string name="err_invalid_address">This address isn’t valid.</string>
+    <string name="err_insecure_host">http:// addresses only work on a local network.</string>
+    <string name="add_help_title">Where do I find the address?</string>
+    <string name="help_tailscale_title">Anywhere, over Tailscale</string>
+    <string name="help_tailscale_body">Install Tailscale on both devices and sign in to the same account, then copy the address from Xremote on the computer.</string>
+    <string name="help_lan_title">Same Wi-Fi network</string>
+    <string name="help_lan_body">Turn on direct connection in Xremote on the computer, then scan the QR code.</string>
+
+    <string name="scan_title">Scan QR code</string>
+    <string name="scan_hint">Point the frame at the QR code on the computer</string>
+    <string name="scan_not_xremote">This is not an Xremote code.</string>
+    <string name="scan_permission_title">Camera access needed</string>
+    <string name="scan_permission_body">Xremote uses the camera only to read the QR code. You can also type the address instead.</string>
+    <string name="scan_allow">Allow camera</string>
+    <string name="scan_open_settings">Open app settings</string>
+    <string name="scan_type">Enter address instead</string>
+    <string name="scan_no_camera">This device has no camera.</string>
+    <string name="scan_camera_failed">The camera could not be started.</string>
+
+    <string name="gate_lan_title">The access code isn’t encrypted on a local network</string>
+    <string name="gate_lan_body">Video and input are still encrypted, but someone on the same network could read the access code and take over the session. Use this only on networks you trust. Connecting through Tailscale avoids this risk.</string>
+    <string name="gate_continue">Continue</string>
+    <string name="gate_checking">Connecting…</string>
+    <string name="gate_code_title">Enter access code</string>
+    <string name="gate_failed_title">Cannot connect</string>
+    <string name="gate_err_unreachable">The computer did not answer. Check that Xremote is open and both devices are on the same network.</string>
+    <string name="gate_err_unsupported">This address is not a computer running Xremote.</string>
+    <string name="gate_err_too_many">Too many wrong codes. Try again in %1$d seconds.</string>
+    <string name="gate_err_too_many_generic">Too many wrong codes. Wait a moment and try again.</string>
+
+    <string name="section_control">Controls</string>
+    <string name="pointer_mode">Pointer mode</string>
+    <string name="mode_trackpad">Trackpad</string>
+    <string name="mode_touch">Direct touch</string>
+    <string name="pointer_speed">Pointer speed</string>
+    <string name="virtual_mouse">Virtual mouse</string>
+    <string name="section_connection">Connection</string>
+    <string name="section_video">Video and sound</string>
+    <string name="quality">Quality</string>
+    <string name="quality_high">High</string>
+    <string name="quality_saver">Data saver</string>
+    <string name="fps">Frames per second</string>
+    <string name="codec">Video codec</string>
+    <string name="sound">Computer sound</string>
+    <string name="video_footer">Changes apply from the next connection.</string>
+    <string name="section_clipboard">Clipboard</string>
+    <string name="clipboard_toggle">Receive text copied on the computer</string>
+    <string name="clipboard_footer">Text you copy on the computer while connected can be pasted on this device. For the other way, use Paste to computer.</string>
+    <string name="section_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="support_zalo">Support on Zalo</string>
+    <string name="version">Version</string>
+
+    <string name="guide_title">Control gestures</string>
+    <string name="guide_card_detail">Move, click, drag, zoom</string>
+    <string name="guide_mode_touch">The computer clicks exactly where you tap.</string>
+    <string name="guide_mode_trackpad">The screen is a trackpad: the pointer follows your finger and does not jump to where you tap.</string>
+    <string name="guide_start">Got it</string>
+    <string name="guide_skip">Skip</string>
+    <string name="gesture_move_title">Move the pointer</string>
+    <string name="gesture_move_detail">Drag one finger anywhere on the screen.</string>
+    <string name="gesture_click_title">Click</string>
+    <string name="gesture_click_detail">Tap once. The computer clicks where the pointer is.</string>
+    <string name="gesture_point_detail">Tap the spot you want to click.</string>
+    <string name="gesture_right_title">Right click</string>
+    <string name="gesture_right_detail">Tap with two fingers.</string>
+    <string name="gesture_drag_title">Drag and drop</string>
+    <string name="gesture_drag_detail">Hold one finger until you feel a tap, then drag.</string>
+    <string name="gesture_zoom_title">Zoom in and out</string>
+    <string name="gesture_zoom_detail">Pinch or spread two fingers.</string>
+    <string name="gesture_pan_title">Move the picture</string>
+    <string name="gesture_pan_detail">Drag two fingers together while zoomed in.</string>
+    <string name="gesture_scroll_title">Scroll</string>
+    <string name="gesture_scroll_two_detail">Drag two fingers up or down.</string>
+    <string name="gesture_scroll_one_detail">Drag one finger up or down.</string>
+    <string name="gesture_keyboard_title">Show or hide the keyboard</string>
+    <string name="gesture_keyboard_detail">Double-tap a text field. Double-tap again to hide it.</string>
+</resources>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Quay lại</string>
+    <string name="common_cancel">Huỷ</string>
+    <string name="common_save">Lưu</string>
+    <string name="common_done">Xong</string>
+    <string name="common_close">Đóng</string>
+    <string name="common_automatic">Tự động</string>
+
+    <string name="hosts_title">Máy tính</string>
+    <string name="hosts_add">Thêm máy</string>
+    <string name="settings_title">Cài đặt</string>
+
+    <string name="welcome_title">Điều khiển máy tính từ xa</string>
+    <string name="welcome_subtitle">Xem màn hình, dùng chuột và bàn phím máy tính ngay trên thiết bị này.</string>
+    <string name="welcome_step1_title">Mở Xremote trên máy tính</string>
+    <string name="welcome_step1_body">Cho phép Ghi màn hình và Trợ năng khi được hỏi.</string>
+    <string name="welcome_step2_title">Quét mã QR</string>
+    <string name="welcome_step2_body">Mã hiện trong ứng dụng Xremote trên máy tính.</string>
+    <string name="welcome_step3_title">Bấm Kết nối</string>
+    <string name="welcome_step3_body">Những lần sau chỉ cần một lần bấm.</string>
+    <string name="welcome_scan">Quét mã QR</string>
+    <string name="welcome_type">Nhập địa chỉ</string>
+
+    <string name="host_connect">Kết nối</string>
+    <string name="host_retry">Thử lại</string>
+    <string name="host_wake">Đánh thức</string>
+    <string name="host_rename">Đổi tên</string>
+    <string name="host_remove">Xoá</string>
+    <string name="host_options">Tuỳ chọn máy</string>
+    <string name="host_mode_lan">Mạng nội bộ</string>
+    <string name="host_last_used">Dùng %1$s</string>
+    <string name="time_just_now">vừa xong</string>
+    <string name="presence_checking">Đang kiểm tra…</string>
+    <string name="presence_ready">Sẵn sàng</string>
+    <string name="presence_missing">Không thấy máy</string>
+    <string name="rename_label">Tên máy</string>
+    <string name="remove_title">Xoá máy này?</string>
+    <string name="remove_message">%1$s sẽ biến khỏi danh sách. Muốn dùng lại, bạn thêm máy từ đầu.</string>
+
+    <string name="wake_title">Đánh thức máy tính</string>
+    <string name="wake_sending">Đang gửi tín hiệu đánh thức…</string>
+    <string name="wake_no_helper">Cần một máy khác đang bật Xremote, cùng mạng với máy này và kết nối qua Tailscale.</string>
+    <string name="wake_sent">Đã gửi tín hiệu. Máy có thể mất khoảng một phút để sẵn sàng.</string>
+    <string name="wake_failed">Không gửi được tín hiệu đánh thức.</string>
+
+    <string name="tailscale_install">Cài Tailscale</string>
+    <string name="tailscale_toggle">Bật tắt Tailscale</string>
+    <string name="tailscale_open">Mở Tailscale</string>
+    <string name="tailscale_state_on">Tailscale đang bật</string>
+    <string name="tailscale_state_off">Tailscale đang tắt</string>
+    <string name="tailscale_state_missing">Chưa có Tailscale</string>
+    <string name="tailscale_help_hint">Android chỉ cho bật tắt trong ứng dụng Tailscale. Gạt công tắc ở đó rồi quay lại đây.</string>
+    <string name="tailscale_detail_on">Kết nối được từ mọi nơi.</string>
+    <string name="tailscale_detail_off">Bật để kết nối khi khác mạng.</string>
+    <string name="tailscale_detail_missing">Cần có để kết nối khi khác mạng. Miễn phí cho cá nhân.</string>
+    <string name="tailscale_tile_title">Lần sau nhanh hơn</string>
+    <string name="tailscale_tile_body">Thêm ô Tailscale vào Cài đặt nhanh: vuốt xuống hai lần, bấm biểu tượng bút chì rồi kéo Tailscale vào bảng.</string>
+
+    <string name="add_title">Thêm máy</string>
+    <string name="add_scan_title">Quét mã trên máy tính</string>
+    <string name="add_scan_body">Mở Xremote trên máy tính để hiện mã QR.</string>
+    <string name="add_or_type">Hoặc nhập địa chỉ</string>
+    <string name="add_paste">Dán</string>
+    <string name="add_clear">Xoá</string>
+    <string name="add_code_label">Mã truy cập (mạng nội bộ)</string>
+    <string name="add_code_hint">6 ký tự, hiện trên máy tính. Để trống nếu muốn nhập khi kết nối.</string>
+    <string name="err_invalid_address">Địa chỉ này không hợp lệ.</string>
+    <string name="err_insecure_host">Địa chỉ http:// chỉ dùng được trong mạng nội bộ.</string>
+    <string name="add_help_title">Lấy địa chỉ ở đâu?</string>
+    <string name="help_tailscale_title">Ở bất kỳ đâu, qua Tailscale</string>
+    <string name="help_tailscale_body">Cài Tailscale trên cả hai máy và đăng nhập cùng tài khoản, rồi chép địa chỉ trong Xremote trên máy tính.</string>
+    <string name="help_lan_title">Cùng mạng Wi-Fi</string>
+    <string name="help_lan_body">Bật kết nối trực tiếp trong Xremote trên máy tính, rồi quét mã QR.</string>
+
+    <string name="scan_title">Quét mã QR</string>
+    <string name="scan_hint">Đưa mã QR trên máy tính vào khung</string>
+    <string name="scan_not_xremote">Đây không phải mã của Xremote.</string>
+    <string name="scan_permission_title">Cần quyền dùng camera</string>
+    <string name="scan_permission_body">Xremote chỉ dùng camera để đọc mã QR. Bạn cũng có thể nhập địa chỉ.</string>
+    <string name="scan_allow">Cho phép camera</string>
+    <string name="scan_open_settings">Mở cài đặt ứng dụng</string>
+    <string name="scan_type">Nhập địa chỉ thay thế</string>
+    <string name="scan_no_camera">Thiết bị này không có camera.</string>
+    <string name="scan_camera_failed">Không mở được camera.</string>
+
+    <string name="gate_lan_title">Mạng nội bộ không mã hoá mã truy cập</string>
+    <string name="gate_lan_body">Hình ảnh và điều khiển vẫn được mã hoá, nhưng người cùng mạng có thể đọc mã truy cập và chiếm phiên. Chỉ dùng trong mạng bạn tin cậy. Kết nối qua Tailscale không có rủi ro này.</string>
+    <string name="gate_continue">Tiếp tục</string>
+    <string name="gate_checking">Đang kết nối…</string>
+    <string name="gate_code_title">Nhập mã truy cập</string>
+    <string name="gate_failed_title">Không kết nối được</string>
+    <string name="gate_err_unreachable">Máy tính không trả lời. Kiểm tra Xremote đang mở và hai thiết bị cùng mạng.</string>
+    <string name="gate_err_unsupported">Địa chỉ này không phải máy tính chạy Xremote.</string>
+    <string name="gate_err_too_many">Nhập sai quá nhiều lần. Thử lại sau %1$d giây.</string>
+    <string name="gate_err_too_many_generic">Nhập sai quá nhiều lần. Chờ một lát rồi thử lại.</string>
+
+    <string name="section_control">Điều khiển</string>
+    <string name="pointer_mode">Kiểu con trỏ</string>
+    <string name="mode_trackpad">Bàn di chuột</string>
+    <string name="mode_touch">Chạm trực tiếp</string>
+    <string name="pointer_speed">Tốc độ con trỏ</string>
+    <string name="virtual_mouse">Chuột ảo</string>
+    <string name="section_connection">Kết nối</string>
+    <string name="section_video">Hình ảnh và âm thanh</string>
+    <string name="quality">Chất lượng</string>
+    <string name="quality_high">Cao</string>
+    <string name="quality_saver">Tiết kiệm dữ liệu</string>
+    <string name="fps">Khung hình mỗi giây</string>
+    <string name="codec">Chuẩn nén</string>
+    <string name="sound">Âm thanh của máy tính</string>
+    <string name="video_footer">Thay đổi có hiệu lực từ lần kết nối sau.</string>
+    <string name="section_clipboard">Bộ nhớ tạm</string>
+    <string name="clipboard_toggle">Nhận chữ sao chép trên máy tính</string>
+    <string name="clipboard_footer">Chữ bạn sao chép trên máy tính trong lúc kết nối sẽ dán được trên thiết bị này. Chiều ngược lại dùng nút Dán sang máy.</string>
+    <string name="section_language">Ngôn ngữ</string>
+    <string name="language_system">Theo hệ thống</string>
+    <string name="support_zalo">Hỗ trợ qua Zalo</string>
+    <string name="version">Phiên bản</string>
+
+    <string name="guide_title">Cử chỉ điều khiển</string>
+    <string name="guide_card_detail">Di chuyển, bấm, kéo thả, phóng to</string>
+    <string name="guide_mode_touch">Chạm vào đâu, máy tính bấm đúng chỗ đó.</string>
+    <string name="guide_mode_trackpad">Màn hình là bàn di chuột: con trỏ đi theo ngón tay, không nhảy tới chỗ chạm.</string>
+    <string name="guide_start">Đã hiểu</string>
+    <string name="guide_skip">Bỏ qua</string>
+    <string name="gesture_move_title">Di chuyển con trỏ</string>
+    <string name="gesture_move_detail">Kéo một ngón ở bất kỳ đâu trên màn hình.</string>
+    <string name="gesture_click_title">Bấm chuột</string>
+    <string name="gesture_click_detail">Chạm một lần. Máy tính bấm tại vị trí con trỏ.</string>
+    <string name="gesture_point_detail">Chạm đúng chỗ bạn muốn bấm.</string>
+    <string name="gesture_right_title">Bấm chuột phải</string>
+    <string name="gesture_right_detail">Chạm hai ngón cùng lúc.</string>
+    <string name="gesture_drag_title">Kéo thả</string>
+    <string name="gesture_drag_detail">Giữ một ngón tới khi máy rung, rồi kéo.</string>
+    <string name="gesture_zoom_title">Phóng to, thu nhỏ</string>
+    <string name="gesture_zoom_detail">Chụm hoặc mở hai ngón.</string>
+    <string name="gesture_pan_title">Di chuyển hình</string>
+    <string name="gesture_pan_detail">Kéo hai ngón cùng chiều khi hình đang phóng to.</string>
+    <string name="gesture_scroll_title">Cuộn trang</string>
+    <string name="gesture_scroll_two_detail">Kéo hai ngón lên hoặc xuống.</string>
+    <string name="gesture_scroll_one_detail">Kéo một ngón lên hoặc xuống.</string>
+    <string name="gesture_keyboard_title">Bật, tắt bàn phím</string>
+    <string name="gesture_keyboard_detail">Chạm hai lần vào chỗ nhập chữ. Chạm hai lần nữa để ẩn.</string>
+</resources>

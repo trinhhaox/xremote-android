@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Direct (LAN) hosts speak plain HTTP on private IPv4 addresses (protocol section 2): the media itself is still
+  DTLS/SRTP, only the access code and SDP travel in clear text, and the app warns about that.
+
+  Android cannot scope cleartext to an IP range or to "numeric private addresses": a domain-config only matches host
+  names or exact IPs, and a base-config is the only way to cover arbitrary LAN addresses. So cleartext is allowed
+  globally here and the restriction is enforced in code instead: HostLink.parse refuses plain HTTP unless the host is
+  in 10/8, 172.16/12, 192.168/16, 169.254/16, 100.64/10 or *.local (see PrivateNetwork in :core). Never add a code path
+  that builds a direct HostAddress without going through HostLink.parse.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

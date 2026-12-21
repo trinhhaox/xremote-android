@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone outline with a pointer leaving its screen; art drawn on the iOS 1024 grid, shrunk into the adaptive safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+        <path
+            android:pathData="M358,170H586A96,96 0 0 1 682,266V758A96,96 0 0 1 586,854H358A96,96 0 0 1 262,758V266A96,96 0 0 1 358,170Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="52"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M452,384L452,776L548,688L612,830L696,792L632,654L760,646Z"
+            android:strokeColor="@color/icon_ring"
+            android:strokeWidth="84"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M452,384L452,776L548,688L612,830L696,792L632,654L760,646Z"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="22"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

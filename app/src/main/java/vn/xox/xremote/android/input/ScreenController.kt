@@ -10,6 +10,7 @@ import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.pow
 import vn.xox.xremote.android.session.RemoteSession
+import vn.xox.xremote.core.GesturePolicy
 import vn.xox.xremote.core.InputSender
 import vn.xox.xremote.core.PxPoint
 import vn.xox.xremote.core.PxSize
@@ -26,8 +27,8 @@ internal class ScreenController(val session: RemoteSession) {
     var density = 1f
     var pointerSpeed = 1.4
 
-    /** With the virtual mouse (which has a wheel) two fingers move the picture; without it they scroll. */
-    var movesPicture = true
+    /** What fingers mean: trackpad or direct touch, and whether the virtual mouse (which has a wheel) is shown. */
+    var policy = GesturePolicy(isDirect = false, hasMouseWheel = true)
     var onInteraction: (() -> Unit)? = null
 
     /** Returns true when the double tap is used up and must not click. */
@@ -83,8 +84,25 @@ internal class ScreenController(val session: RemoteSession) {
         changed()
     }
 
+    /**
+     * Direct mode: puts the pointer under the finger at [location] before a click, drag or scroll.
+     * Returns false when that is outside the picture and the touch must do nothing; the trackpad keeps its pointer.
+     */
+    fun aim(location: PxPoint): Boolean {
+        if (!policy.isDirect) return true
+        val target = policy.target(viewport, location) ?: return false
+        movePointer(target)
+        return true
+    }
+
     fun movePointer(by: PxPoint) {
         movePointer(viewport.moving(pointer, PxPoint(by.x * pointerSpeed, by.y * pointerSpeed)))
+    }
+
+    /** A drag after hold: direct mode puts the pointer under the finger, the trackpad moves it by [delta]. */
+    fun drag(location: PxPoint, delta: PxPoint) {
+        if (!policy.isDirect) return movePointer(delta)
+        policy.target(viewport, location)?.let(::movePointer)
     }
 
     /** Content follows the finger, so the wheel turns the other way. Sent in dp, which is what the host expects. */

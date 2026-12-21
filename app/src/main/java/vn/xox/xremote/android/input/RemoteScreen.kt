@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.runtime.withFrameNanos
 import vn.xox.xremote.android.R
+import vn.xox.xremote.core.GesturePolicy
 
 /** The remote display and the pointer, with the touch, hardware-keyboard and soft-keyboard input that drives them. */
 @Composable
@@ -39,6 +40,7 @@ internal fun RemoteScreen(
     controller: ScreenController,
     composer: TextComposer,
     showsMouse: Boolean,
+    isDirect: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val session = controller.session
@@ -51,7 +53,7 @@ internal fun RemoteScreen(
 
     SideEffect {
         controller.density = density
-        controller.movesPicture = showsMouse
+        controller.policy = GesturePolicy(isDirect, hasMouseWheel = showsMouse)
         // A click moves the caret on the computer, so earlier typing can no longer be corrected from here.
         controller.onInteraction = composer::startOver
         controller.onDoubleTap = {
@@ -90,7 +92,7 @@ internal fun RemoteScreen(
             .onKeyEvent(controller::onKey)
             .semantics { contentDescription = description },
     ) {
-        VideoSurface(session.videoTrack, controller.viewport.contentFrame)
+        VideoSurface(session.videoTrack, controller.viewport.contentFrame, session.videoSize)
         if (showsCursor) {
             Canvas(Modifier.fillMaxSize()) {
                 if (revision >= 0) drawCursor(session.cursorShape, Offset(pointer.x.toFloat(), pointer.y.toFloat()), this.density)

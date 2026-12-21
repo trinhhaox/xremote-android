@@ -2,7 +2,6 @@ package vn.xox.xremote.android.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -26,7 +26,8 @@ import vn.xox.xremote.android.ui.theme.IosType
 @Composable
 fun <T> SegmentedPicker(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    val pill = if (isSystemInDarkTheme()) Color(0xFF636366) else Color.White
+    // Follows the theme, not the system: the session is always dark whatever the system appearance.
+    val pill = if (colors.surface.luminance() < 0.5f) Color(0xFF636366) else Color.White
     Row(
         modifier.fillMaxWidth().background(colors.onSurface.copy(alpha = 0.1f), RoundedCornerShape(9.dp)).padding(2.dp),
     ) {

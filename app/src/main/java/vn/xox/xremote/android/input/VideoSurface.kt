@@ -13,10 +13,12 @@ import org.webrtc.SurfaceViewRenderer
 import org.webrtc.VideoTrack
 import vn.xox.xremote.android.session.WebRtcRuntime
 import vn.xox.xremote.core.PxRect
+import vn.xox.xremote.core.PxSize
+import vn.xox.xremote.core.VideoSurfaceSizing
 
 /** Shows [track] inside [frame], which is where the picture sits in the view after zooming and moving. */
 @Composable
-internal fun VideoSurface(track: VideoTrack?, frame: PxRect, modifier: Modifier = Modifier) {
+internal fun VideoSurface(track: VideoTrack?, frame: PxRect, videoSize: PxSize, modifier: Modifier = Modifier) {
     Box(
         modifier.layout { measurable, constraints ->
             val width = frame.width.roundToInt().coerceAtLeast(1)
@@ -31,10 +33,13 @@ internal fun VideoSurface(track: VideoTrack?, frame: PxRect, modifier: Modifier 
                 SurfaceViewRenderer(context).apply {
                     init(WebRtcRuntime.eglBase.eglBaseContext, null)
                     setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT)
-                    setEnableHardwareScaler(true)
+                    setEnableHardwareScaler(false)
                 }
             },
-            update = { view -> show(view, track) },
+            update = { view ->
+                view.setEnableHardwareScaler(VideoSurfaceSizing.needsFixedSize(frame, videoSize))
+                show(view, track)
+            },
             onRelease = { view ->
                 show(view, null)
                 view.release()

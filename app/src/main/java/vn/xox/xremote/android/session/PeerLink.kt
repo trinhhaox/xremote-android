@@ -235,7 +235,7 @@ internal class PeerLink(
         val emitted = item.number("jitterBufferEmittedCount") ?: 0.0
         val bufferMs = if (emitted > 0) (item.number("jitterBufferDelay") ?: 0.0) / emitted * 1000 else 0.0
         return "impl=${item.members["decoderImplementation"]} hw=${item.members["powerEfficientDecoder"]} " +
-            "dropped=${item.number("framesDropped")?.toInt()} lost=${item.number("packetsLost")?.toInt()} " +
+            "received=${item.number("framesReceived")?.toInt()} keys=${item.number("keyFramesDecoded")?.toInt()} dropped=${item.number("framesDropped")?.toInt()} lost=${item.number("packetsLost")?.toInt()} " +
             "freezes=${item.number("freezeCount")?.toInt()} decodeMs=${"%.1f".format(decodeMs)} bufferMs=${"%.0f".format(bufferMs)} " +
             "plis=${item.number("pliCount")?.toInt()} nacks=${item.number("nackCount")?.toInt()} fps=${item.number("framesPerSecond")}"
     }

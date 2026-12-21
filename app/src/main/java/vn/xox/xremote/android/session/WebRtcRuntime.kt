@@ -10,7 +10,14 @@ import org.webrtc.VideoDecoder
 import org.webrtc.VideoDecoderFactory
 import org.webrtc.audio.JavaAudioDeviceModule
 
-/** One factory and one GL context for the whole process; WebRTC is expensive to start. */
+/**
+ * One factory and one GL context for the whole process; WebRTC is expensive to start.
+ *
+ * Decoders hand their pictures over as memory, not as a GL texture: with a shared GL context the hardware decoder
+ * gives up every frame that arrives while the renderer still holds the previous one. On the test phone (Unisoc,
+ * 1470x918 at 60 fps) that was 40% of the frames with no packet lost; as memory it is under 2% and the picture
+ * runs at the full 60 fps, at about the same CPU cost.
+ */
 internal object WebRtcRuntime {
     val eglBase: EglBase by lazy { EglBase.create() }
     private var factory: PeerConnectionFactory? = null
@@ -24,7 +31,7 @@ internal object WebRtcRuntime {
         val created = PeerConnectionFactory.builder()
             // The default options would hide VPN networks; Tailscale is one.
             .setOptions(PeerConnectionFactory.Options().apply { networkIgnoreMask = 0 })
-            .setVideoDecoderFactory(LoggingDecoderFactory(DefaultVideoDecoderFactory(eglBase.eglBaseContext)))
+            .setVideoDecoderFactory(LoggingDecoderFactory(DefaultVideoDecoderFactory(null)))
             .setAudioDeviceModule(JavaAudioDeviceModule.builder(app).createAudioDeviceModule())
             .createPeerConnectionFactory()
         factory = created

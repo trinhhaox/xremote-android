@@ -46,7 +46,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import vn.xox.xremote.android.R
+import vn.xox.xremote.android.settings.PointerMode
 import vn.xox.xremote.android.ui.SecondaryButton
+import vn.xox.xremote.android.ui.SegmentedPicker
 import vn.xox.xremote.android.ui.pressable
 import vn.xox.xremote.android.ui.theme.IosType
 
@@ -87,6 +89,8 @@ internal fun ControlPanel(
     session: RemoteSession,
     showsMouse: Boolean,
     onShowsMouse: (Boolean) -> Unit,
+    pointerMode: PointerMode,
+    onPointerMode: (PointerMode) -> Unit,
     showsStatistics: Boolean,
     onShowsStatistics: (Boolean) -> Unit,
     perform: (PanelAction) -> Unit,
@@ -113,6 +117,11 @@ internal fun ControlPanel(
                     repeat(TILES_PER_ROW - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
+            SegmentedPicker(
+                options = listOf(PointerMode.TRACKPAD to stringResource(R.string.mode_trackpad), PointerMode.TOUCH to stringResource(R.string.mode_touch)),
+                selected = pointerMode,
+                onSelect = onPointerMode,
+            )
             session.status?.displays?.takeIf { it.size > 1 }?.let { displays ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Icons.Default.DesktopWindows, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))

@@ -45,6 +45,7 @@ import vn.xox.xremote.android.XremoteApp
 import vn.xox.xremote.android.guide.GestureGuideScreen
 import vn.xox.xremote.android.ui.theme.IosType
 import vn.xox.xremote.android.ui.theme.XremoteTheme
+import vn.xox.xremote.android.settings.PointerMode
 import vn.xox.xremote.android.input.KeyBar
 import vn.xox.xremote.android.input.RemoteScreen
 import vn.xox.xremote.android.input.ScreenController
@@ -80,6 +81,7 @@ public fun SessionScreen(host: HostAddress, onExit: () -> Unit, modifier: Modifi
     val screen = remember(session) { ScreenController(session).also { it.pointerSpeed = app.settings.pointerSpeed.toDouble() } }
     val composer = remember(session) { TextComposer({ code, modifiers -> session.input?.tap(code, modifiers) }, session::type) }
     var showsMouse by rememberSaveable { mutableStateOf(app.settings.showsMouse) }
+    var pointerMode by rememberSaveable { mutableStateOf(app.settings.pointerMode) }
     var showsStatistics by rememberSaveable { mutableStateOf(false) }
     var isPanelOpen by rememberSaveable { mutableStateOf(false) }
     var isShowingTransfers by rememberSaveable { mutableStateOf(false) }
@@ -100,7 +102,7 @@ public fun SessionScreen(host: HostAddress, onExit: () -> Unit, modifier: Modifi
     XremoteTheme(darkTheme = true) {
         Box(modifier.fillMaxSize().background(Color.Black)) {
             Column(Modifier.fillMaxSize().imePadding()) {
-                RemoteScreen(screen, composer, showsMouse, Modifier.weight(1f))
+                RemoteScreen(screen, composer, showsMouse, isDirect = pointerMode == PointerMode.TOUCH, Modifier.weight(1f))
                 if (composer.isActive) KeyBar(composer, session.platform)
             }
             val isLive = session.phase.showsVideo
@@ -124,6 +126,8 @@ public fun SessionScreen(host: HostAddress, onExit: () -> Unit, modifier: Modifi
                         session = session,
                         showsMouse = showsMouse,
                         onShowsMouse = { showsMouse = it },
+                        pointerMode = pointerMode,
+                        onPointerMode = { pointerMode = it; app.settings.pointerMode = it },
                         showsStatistics = showsStatistics,
                         onShowsStatistics = { showsStatistics = it },
                         perform = { action ->
